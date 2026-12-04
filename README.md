@@ -3,6 +3,13 @@
 A dark, technical portfolio for an Operations Program Manager and Digital Transformation
 Leader. Built with smooth scrolling, restrained motion, and a scripted assistant.
 
+## Live
+
+- Production: https://vasanthakumar-v1-portfolio.vercel.app
+- Repository: https://github.com/vasanthakumarkm/Vasanthakumar-v1-Portfolio
+
+Pushes to `main` deploy automatically through Vercel.
+
 ## Stack
 
 - React 19 + Vite + TypeScript
