@@ -1,0 +1,289 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+  --color-ink: #08090a;
+  --color-panel: #0d0f11;
+  --color-panel-2: #101315;
+  --color-line: #1d2126;
+  --color-line-strong: #2b3138;
+  --color-muted: #8b949e;
+  --color-accent: #a3ff6b;
+  --color-metric: #c9a84c;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    scrollbar-color: #2a2f35 var(--color-ink);
+  }
+
+  body {
+    @apply bg-ink font-sans text-zinc-300 antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  /* Accounting-paper rules used inside metric cells. */
+  .ledger-rules {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgb(255 255 255 / 0.032) 0 1px,
+      transparent 1px 9px
+    );
+  }
+
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .marquee {
+    animation: ledger-marquee 44s linear infinite;
+  }
+
+  .chat-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2f35 transparent;
+  }
+
+  .chat-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .chat-scroll::-webkit-scrollbar-thumb {
+    background: #2a2f35;
+    border-radius: 999px;
+  }
+
+  /* Inline emphasis: gold for key terms, a sharp gold chip for hard numbers. */
+  .hl {
+    color: var(--color-metric);
+    text-decoration: underline;
+    text-decoration-color: rgb(201 168 76 / 0.32);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  .hl-chip {
+    display: inline-block;
+    padding: 0.05em 0.34em;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    color: #0b0c0d;
+    background: var(--color-metric);
+    border-radius: 2px;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+
+  /* Cursor-tracked spotlight, used on dossier panels. */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      240px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spot, rgb(201 168 76 / 0.12)),
+      transparent 72%
+    );
+    transition: opacity 280ms ease;
+  }
+
+  .spotlight:hover::before,
+  .spotlight:focus-within::before {
+    opacity: 1;
+  }
+
+  /* Magnetic CTAs ease toward the pointer and settle back. */
+  .magnetic {
+    display: inline-flex;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Nav link: a hairline underline that sweeps in from the left. */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.4rem;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Site-wide pointer: a lime dot with a reticle that opens on clickable things. */
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+  }
+
+  .cursor-dot {
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 999px;
+    background: var(--color-accent);
+    box-shadow: 0 0 10px rgb(163 255 107 / 0.6);
+    transition: opacity 180ms ease;
+  }
+
+  .cursor-ring {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+    border: 1px solid rgb(163 255 107 / 0.45);
+    border-radius: 999px;
+    transition:
+      width 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      height 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 260ms ease,
+      background-color 260ms ease,
+      opacity 180ms ease;
+  }
+
+  .cursor-ring.is-hover {
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border-color: var(--color-accent);
+    background: rgb(163 255 107 / 0.07);
+  }
+
+  .cursor-ring.is-press {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    background: rgb(163 255 107 / 0.16);
+  }
+
+  @media (pointer: fine) and (hover: hover) {
+    html.has-custom-cursor,
+    html.has-custom-cursor * {
+      cursor: none !important;
+    }
+
+    html.has-custom-cursor input,
+    html.has-custom-cursor textarea {
+      cursor: text !important;
+    }
+  }
+
+  /* Colour window that travels with the pointer over the cover portrait. */
+  .hero-color {
+    opacity: 0;
+    transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-mask-image: radial-gradient(
+      circle clamp(120px, 15vw, 220px) at var(--mx, 50%) var(--my, 38%),
+      #000 0%,
+      #000 32%,
+      transparent 74%
+    );
+    mask-image: radial-gradient(
+      circle clamp(120px, 15vw, 220px) at var(--mx, 50%) var(--my, 38%),
+      #000 0%,
+      #000 32%,
+      transparent 74%
+    );
+  }
+
+  .hero-color.is-on {
+    opacity: 1;
+  }
+}
+
+@keyframes ledger-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+
+  .magnetic,
+  .spotlight::before,
+  .nav-link::after {
+    transition: none;
+  }
+
+  .cursor-dot,
+  .cursor-ring {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
