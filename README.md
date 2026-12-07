@@ -79,11 +79,11 @@ smooth-scroll library or `scroll-behavior: smooth`.
 
 ## Sections
 
-- **Cover** — poster headline, portrait plate, impact rail
+- **Profile** — profile card, biography, principles
+- **Brief** — poster headline, portrait plate, impact rail
 - **Ledger** — audited outcomes and market coverage
 - **Case Files** — 11 expandable case studies with filters and KPIs
 - **Service Record** — five role chapters, education, six certifications, recognition
-- **Method** — profile card, biography, principles
 - **Contact** — availability, email, LinkedIn, target roles
 
 ## Emphasis in copy
@@ -117,20 +117,20 @@ hover.
 
 ## Design
 
-The site is built as *The Operating Ledger*: a cinematic cover wrapped around an
+The site is built as *The Operating Ledger*: a cinematic brief wrapped around an
 audited record interior.
 
 - Lime `#a3ff6b` is interaction only (active states, links, focus).
 - Gold `#c9a84c` (`--color-metric`) marks impact numbers and key terms; lime stays
   interaction-only.
-- Section chrome uses numbered headers (`[ CASE_FILES / 003 ]`), mount lines,
+- Section chrome uses numbered headers (`[ CASE FILES / 004 ]`), mount lines,
   corner ticks, and ghost numerals.
-- The Method section borrows the Stackbit card grid: a framed portrait with the
+- The Profile section borrows the Stackbit card grid: a framed portrait with the
   name, barcode, role, and right-aligned record rows, then biography / principles
-  / performance panels.
-- The cover cutout lives at **`public/hero.webp`** (half-body, transparent). It
+  panels.
+- The Brief cutout lives at **`public/hero.webp`** (half-body, transparent). It
   stays warm monochrome, and a soft colour window follows the pointer across the
-  portrait — only the area under the cursor gains colour. The Method card uses
+  portrait — only the area under the cursor gains colour. The Profile card uses
   **`public/portrait.png`** (headshot, transparent, 3:4).
 
 ## Deploy

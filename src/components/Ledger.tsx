@@ -15,9 +15,9 @@ export default function Ledger() {
     >
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <SectionHeader
-          index="002"
+          index="003"
           label="Ledger"
-          ghost="02"
+          ghost="03"
           title={
             <>
               The record,{' '}

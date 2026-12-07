@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react'
 import { profile } from '../data/profile'
 
 const links = [
-  { label: 'Ledger', href: '#ledger', index: '02' },
-  { label: 'Work', href: '#work', index: '03' },
-  { label: 'Record', href: '#experience', index: '04' },
-  { label: 'Method', href: '#about', index: '05' },
+  { label: 'Profile', href: '#profile', index: '01' },
+  { label: 'Brief', href: '#brief', index: '02' },
+  { label: 'Ledger', href: '#ledger', index: '03' },
+  { label: 'Work', href: '#work', index: '04' },
+  { label: 'Record', href: '#experience', index: '05' },
   { label: 'Contact', href: '#contact', index: '06' },
 ]
 
@@ -44,16 +45,16 @@ export default function Nav() {
 
       <nav className="border-b border-line/70 bg-ink/70 backdrop-blur-md">
         <div className="flex h-14 items-center justify-between px-5 sm:px-8 lg:px-12">
-          <a href="#top" className="group flex items-center gap-3">
+          <a href="#profile" className="group flex items-center gap-3">
             <span className="flex h-7 w-7 items-center justify-center border border-line-strong font-mono text-[11px] text-accent transition-colors group-hover:border-accent/60">
               VK
             </span>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 lg:block">
+            <span className="hidden font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-500 md:block">
               {profile.name}
             </span>
           </a>
 
-          <div className="hidden items-center gap-4 sm:flex lg:gap-7">
+          <div className="hidden items-center gap-3 sm:flex md:gap-2 lg:gap-6">
             {links.map((link) => (
               <a
                 key={link.href}
@@ -69,7 +70,7 @@ export default function Nav() {
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500 md:flex">
+            <span className="hidden items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-500 lg:flex">
               <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--color-accent)]" />
               open to work
             </span>

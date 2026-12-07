@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, Download } from 'lucide-react'
 import { Corners, CountUp } from './Chrome'
 import { Magnetic } from './ui/Interactive'
 import { profile } from '../data/profile'
 
-// Cover plate: cinematic poster type, gold symptom line, portrait plate.
+// Brief plate: cinematic poster type, gold symptom line, portrait plate.
 
 const headline = [
   { text: 'PROCESS IS', tone: 'text-zinc-50' },
@@ -22,7 +23,7 @@ export default function Hero() {
     () => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-      const tl = gsap.timeline({ delay: 0.1 })
+      const tl = gsap.timeline({ paused: true, delay: 0.1 })
 
       tl.from('.hero-eyebrow', { opacity: 0, y: 8, duration: 0.5, ease: 'power2.out' })
         .from(
@@ -43,15 +44,26 @@ export default function Hero() {
           0.2,
         )
         .from('.hero-rail', { opacity: 0, y: 12, duration: 0.6 }, '-=0.7')
+
+      // The Brief now sits below the Profile section, so play its entrance
+      // when it scrolls into view rather than on page load.
+      const trigger = ScrollTrigger.create({
+        trigger: ref.current,
+        start: 'top 80%',
+        once: true,
+        onEnter: () => tl.play(),
+      })
+
+      return () => trigger.kill()
     },
     { scope: ref },
   )
 
   return (
     <section
-      id="top"
+      id="brief"
       ref={ref}
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-16"
+      className="relative isolate flex min-h-[100svh] scroll-mt-14 flex-col overflow-hidden pt-16"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="tech-grid absolute inset-0 opacity-35" />
@@ -65,7 +77,7 @@ export default function Hero() {
         <div className="pointer-events-none flex flex-1 items-center px-5 sm:px-8 lg:px-12">
           <div className="pointer-events-auto w-full md:max-w-[54%]">
             <p className="hero-eyebrow font-mono text-[10px] uppercase tracking-[0.32em] text-zinc-500">
-              <span className="text-accent">[ COVER / 001 ]</span>
+              <span className="text-accent">[ BRIEF / 002 ]</span>
             </p>
 
             <h1 className="mt-5 text-[clamp(2.7rem,8.2vw,7.8rem)] font-semibold leading-[0.85] tracking-[-0.05em]">

@@ -6,7 +6,7 @@ const phases = ['diagnose', 'instrument', 'adopt', 'sustain']
 
 const specs: [string, string][] = [
   ['experience', `${profile.years} years · amazon`],
-  ['focus', 'operating models · AI'],
+  ['focus', 'programme management · operations management'],
   ['response', '< 24 hours'],
   ['status', 'open to work'],
 ]
@@ -19,12 +19,13 @@ const barcode = [
 
 export default function About() {
   return (
-    <section id="about" className="relative scroll-mt-24 border-b border-line-strong bg-panel/25">
+    <section id="profile" className="relative scroll-mt-24 border-b border-line-strong bg-panel/25">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <SectionHeader
-          index="005"
-          label="Method"
-          ghost="05"
+          index="001"
+          label="Profile card"
+          mount="profile"
+          ghost="01"
           title={
             <>
               Diagnose. Instrument.{' '}
@@ -41,10 +42,10 @@ export default function About() {
 
             <div className="flex items-center justify-between gap-3 px-1 pb-4">
               <p className="font-mono text-[11px] tracking-[0.02em] text-accent">
-                [ OPERATOR_PROFILE / 005.1 ]
+                [ OPERATOR_PROFILE / 001.1 ]
               </p>
               <span className="font-mono text-[9px] tracking-[0.14em] text-zinc-700">
-                VK—005
+                VK—001
               </span>
             </div>
 
@@ -132,7 +133,7 @@ export default function About() {
             <Spotlight className="relative border border-line-strong bg-panel/40 p-6 sm:p-7">
               <Corners />
               <p className="font-mono text-[11px] tracking-[0.02em] text-accent">
-                [ BIOGRAPHY / 005.2 ]
+                [ BIOGRAPHY / 001.2 ]
               </p>
 
               <p className="mt-4 font-mono text-[13px] uppercase leading-relaxed tracking-[0.05em] text-zinc-100">
@@ -152,7 +153,7 @@ export default function About() {
               <Corners />
               <div className="flex items-center justify-between">
                 <p className="font-mono text-[11px] tracking-[0.02em] text-accent">
-                  [ PRINCIPLES / 005.3 ]
+                  [ PRINCIPLES / 001.3 ]
                 </p>
                 <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-zinc-600">
                   01 → 04

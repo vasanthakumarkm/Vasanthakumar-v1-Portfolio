@@ -70,11 +70,11 @@ export default function App() {
         <Nav />
 
         <main className="relative z-10">
+          <About />
           <Hero />
           <Ledger />
           <Projects />
           <Experience />
-          <About />
           <Contact />
         </main>
 

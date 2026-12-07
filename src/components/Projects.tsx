@@ -42,9 +42,9 @@ export default function Projects() {
     <section id="work" className="relative scroll-mt-24 border-b border-line-strong">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <SectionHeader
-          index="003"
+          index="004"
           label="Case Files"
-          ghost="03"
+          ghost="04"
           title={
             <>
               {profile.projects.length} records.{' '}

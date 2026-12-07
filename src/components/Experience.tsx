@@ -6,9 +6,9 @@ export default function Experience() {
     <section id="experience" className="relative scroll-mt-24 border-b border-line-strong">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <SectionHeader
-          index="004"
+          index="005"
           label="Service Record"
-          ghost="04"
+          ghost="05"
           title={
             <>
               Five chapters.{' '}
